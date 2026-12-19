@@ -13,6 +13,27 @@ Annual Taxable Income: Rs 1400000.00
 Sample Output
 Base Tax       : Rs 100000.00 Cess (4%)      : Rs 4000.00 Total Tax      : Rs 104000.00 Net Take-Home  : Rs 1296000.00
 
+Code ->
+def solve(income):
+    tax = 0
+    if income <= 300000: tax = 0
+    elif income <= 700000: tax = (income - 300000) * (5//100)
+    elif income <= 1200000: tax = 20000 + (income - 700000) * (10//100)
+    else: tax = 70000 + (income - 1200000) * (15//100)
+
+    cess = tax * 4 // 100
+    total_tax = tax + cess
+    net_income = income - total_tax
+
+    print("Income =", income)
+    print("Cess =", cess)
+    print("Total Tax =", total_tax)
+    print("Net Income =", net_income)
+
+income = 1400000
+solve(income)
+
+
 
 Question - 2
 2. Freight Cargo Multi-Zone Distance and Hazard Tariff
@@ -29,6 +50,39 @@ Zone: 'E' | Weight: 60 kg | Hazardous: Yes | Priority: Yes
 Sample Output
 Zone Base Charge  : Rs 1080.00 Heavy Fee (10%)   : Rs 108.00 Hazard Escort Fee : Rs 500.00 Priority Total    : Rs 2110.00
 
+Code ->
+zone = "E"
+weight = 60
+hazardour = True
+priority = True
+
+def solve(zone, weight, hazardour, priority):
+   zone = zone.lower()
+   zone_rate = 0
+   if zone == "n": zone_rate = 12
+   elif zone == "s": zone_rate = 15
+   elif zone == "e": zone_rate = 18
+   elif zone == "w": zone_rate = 14
+   else: 
+      print("invalid Zone...")
+      return
+      
+   base = weight * zone_rate
+   
+   if weight > 50: heavy_fee = base * 0.10
+   else: heavy_fee = 0
+
+   if hazardour: hazard_fee = 500
+   else: hazard_fee = 0
+
+   total = base + heavy_fee + hazard_fee
+   if priority: total += total * 0.25
+
+   print(total)
+      
+solve(zone, weight, hazardour, priority)
+
+
 
 Question - 3
 3. Calendar Next-Day Date Rollover Calculator
@@ -44,8 +98,42 @@ Current Date: 28-02-2024
 Sample Output
 Next Date: 29-02-2024
 
+Code ->
+day = 28
+month = 2
+year = 2024
 
-Question - 3
+def solve(day, month, year):
+    print(f"Today is {day}-{month}-{year}")
+    if year % 400 == 0:
+        leap_year = True
+    elif year % 100 == 0: 
+        leap_year = False
+    elif year % 4 == 0:
+        leap_year = True
+    else: leap_year = False
+
+    if month in {1, 3, 5, 7, 8, 10, 12}: days = 31
+    elif month in {4, 6, 9, 11}: days = 30
+    elif month == 2:
+       if leap_year: days = 29
+       else: days = 28
+
+    if day < days:
+        day = day + 1
+    else:
+        day = 1
+        month = month + 1
+    if month > 12:
+        month = 1
+        year = year + 1
+    print(f"Tomorrow is {day}-{month}-{year}")
+        
+solve(day, month, year)
+    
+
+
+Question - 4
 4. Clock Angle Between Hour and Minute Hands
 Scenario
 At Heritage Clockmakers, apprentice Karan checks the accuracy of large lobby analog clocks by calculating the smaller angle in degrees between the hour hand and the minute hand at any given time (such as 3:30).
@@ -58,4 +146,16 @@ Sample Input
 Time: 3:30
 Sample Output
 Smaller Hand Angle at 3:30 -> 75.0 degrees
+
+Code ->
+hour = 6
+minute = 30
+def solve(hour, minute):
+   hour_angle = (hour % 12) * 30 + minute * 0.5
+   minute_angle = minute * 6
+   angle = abs(hour_angle - minute_angle)
+   angle = min(angle, 360 - angle)
+   print(angle)
+   
+solve(hour, minute)
 
