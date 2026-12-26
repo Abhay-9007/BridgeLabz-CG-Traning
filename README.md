@@ -16,6 +16,7 @@ This repository is maintained to document, practise, and revise the questions as
 | 04 | 22 December 2026 | 02 | [View](MEET-4_22_Dec.py) |
 | 05 | 23 December 2026 | 06 | [View](MEET-5_23_Dec.py) |
 | 06 | 24 December 2026 | 03 | [View](MEET-6_24_Dec.py) |
+| 07 | 26 December 2026 | 02 | [View](MEET-7_26_Dec.py) |
 ---
 
 ## File Structure
@@ -31,6 +32,7 @@ CAPGEMINI-TRAINING/
 ├── MEET-4_22_Dec.py
 ├── MEET-5_23_Dec.py
 ├── MEET-6_24_Dec.py
+├── MEET-7_26_Dec.py
 │
 └── ...
 ```
